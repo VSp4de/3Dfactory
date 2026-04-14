@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>厂区 3D 巡逻路径演示</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div id="scene-container"></div>
+
+  <aside class="hud">
+    <div class="panel panel-title">
+      <p class="eyebrow">Three.js 3D Demo</p>
+      <h1>厂区巡逻路径演示</h1>
+      <p class="summary">
+        场地采用矩形布局，6 个厂房按示意图关系分布。红色区域表示无人机禁飞缓冲带，
+        橙色区域表示人员禁止进入区域，青色路径为完整巡逻路线。
+      </p>
+    </div>
+
+    <div class="panel stats">
+      <div class="stat">
+        <span class="stat-label">巡逻高度</span>
+        <strong id="patrol-height">20 米</strong>
+      </div>
+      <div class="stat">
+        <span class="stat-label">路径总长</span>
+        <strong id="path-length">--</strong>
+      </div>
+      <div class="stat">
+        <span class="stat-label">禁入区域</span>
+        <strong id="zone-count">12 个</strong>
+      </div>
+      <div class="stat">
+        <span class="stat-label">起点坐标</span>
+        <strong id="start-point">--</strong>
+      </div>
+    </div>
+
+    <div class="panel legend">
+      <h2>图例</h2>
+      <ul>
+        <li><span class="swatch building"></span>厂房主体</li>
+        <li><span class="swatch nofly"></span>无人机禁飞区（边界外扩 5 米）</li>
+        <li><span class="swatch personnel"></span>人员禁止进入区域</li>
+        <li><span class="swatch route"></span>巡逻路径</li>
+        <li><span class="swatch start"></span>起点 / 终点</li>
+      </ul>
+    </div>
+
+    <div class="panel layout">
+      <div class="panel-head">
+        <h2>厂房布局方案</h2>
+        <span>坐标采用场地中心为原点，单位：米</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>名称</th>
+              <th>长(X)</th>
+              <th>宽(Z)</th>
+              <th>高(Y)</th>
+              <th>中心坐标 (X, Z)</th>
+            </tr>
+          </thead>
+          <tbody id="layout-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel tips">
+      <h2>查看方式</h2>
+      <p>鼠标左键旋转，滚轮缩放，右键平移。建议先从整体俯视，再拉近观察单个厂房周边区域。</p>
+    </div>
+  </aside>
+
+  <script src="./vendor/three.min.js"></script>
+  <script src="./vendor/OrbitControls.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
